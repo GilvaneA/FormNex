@@ -410,14 +410,17 @@ footer{margin-top:28px}
 /* Moldura institucional única e contínua: do cabeçalho ao rodapé. */
 html {
   min-height: 100%;
-  background: #123744;
+  background: #f2faf8;
 }
 body {
   position: relative;
+  box-sizing: border-box;
+  width: 100%;
   min-height: 100vh;
   margin: 0;
-  border: 2px solid #164b52;
-  border-radius: 14px;
+  /* 1 cm dividido por 4 = 0,25 cm (2,5 mm) em todos os lados. */
+  border: 0.25cm solid #164b52;
+  border-radius: 0;
   overflow-x: clip;
 }
 /* O antigo painel grosso do topo deixa de ser uma segunda moldura. */
@@ -458,7 +461,7 @@ body {
 .footer-legal a:hover { color: #99f6e4; }
 .footer-legal small { color: #c1d8d3; }
 @media (max-width: 650px) {
-  body { border-width: 2px; border-radius: 10px; }
+  body { border-width: 0.25cm; border-radius: 0; }
   .hero-panel { border-radius: 14px; }
   .footer-content {
     align-items: flex-start;
@@ -472,6 +475,55 @@ body {
 }
 </style>
 
+
+<style id="formnex-header-refinement">
+/* Cabeçalho institucional: mais presença, sem competir com o conteúdo. */
+header {
+  background: linear-gradient(110deg, rgba(226,246,240,.98) 0%, rgba(248,253,251,.98) 58%, rgba(235,248,244,.98) 100%) !important;
+  border-bottom: 2px solid #b9e5da !important;
+  box-shadow: 0 5px 18px rgba(16, 51, 61, .07);
+  backdrop-filter: blur(14px);
+}
+header .nav {
+  position: relative;
+}
+header .brand {
+  transition: transform .18s ease, filter .18s ease;
+}
+header .brand:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 3px 6px rgba(15,143,131,.14));
+}
+header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  transition: color .18s ease, background .18s ease;
+}
+header nav a:hover, header nav a:focus-visible {
+  color: #087f75 !important;
+  background: rgba(15,143,131,.09);
+  outline: none;
+}
+header .menu-cta {
+  box-shadow: 0 4px 12px rgba(15,143,131,.16);
+}
+header .menu-cta:hover, header .menu-cta:focus-visible {
+  box-shadow: 0 7px 17px rgba(15,143,131,.23);
+}
+@media (max-width: 560px) {
+  header {
+    background: linear-gradient(110deg, rgba(226,246,240,.99), rgba(248,253,251,.99)) !important;
+    box-shadow: 0 3px 12px rgba(16,51,61,.06);
+  }
+  header nav a { min-height: 34px; padding: 5px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header .brand, header nav a { transition: none; }
+}
+</style>
 </head>
 <body>
 <header>
@@ -484,7 +536,7 @@ body {
    <a href="plataforma.html#pesquisa-mobilidade">Pesquisa</a>
    <a href="entrevista.html">Sala de entrevista</a>
   </nav>
-  <a class="menu-cta" href="plataforma.html#empresas">Acessar FormNex →</a>
+  <a class="menu-cta" href="plataforma.html">Acessar FormNex →</a>
  </div>
 </header>
 <main>
@@ -500,7 +552,7 @@ body {
      <div class="hero-note hero-contact-area">
       <p class="hero-contact-intro">A inteligência da FormNex aproxima capacidades, experiências e oportunidades.</p>
       <div class="hero-contact-links" aria-label="Canais oficiais de contato e redes sociais da FormNex">
-       <a class="hero-contact-link" href="mailto:formnexoficial@gmail.com" aria-label="Enviar e-mail para FormNex">
+       <a class="hero-contact-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=formnexoficial%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Enviar e-mail para FormNex">
         <span class="contact-symbol" aria-hidden="true">✉</span><span>E-mail</span>
        </a>
        <a class="hero-contact-link" href="https://wa.me/5545998106504" target="_blank" rel="noopener noreferrer" aria-label="Conversar com FormNex pelo WhatsApp">
@@ -545,15 +597,15 @@ body {
      </section>
      <section class="action-row action-publish" aria-labelledby="publish-title">
       <div class="action-heading"><span class="action-number">02</span><div><h2 id="publish-title">Divulgar vagas</h2><p>Qualquer empresa ou recrutador pode divulgar uma oportunidade. Pessoas de qualquer localidade podem se candidatar, conforme os requisitos da vaga.</p><p class="modality-note">A publicação deve informar se a vaga é <strong>presencial, híbrida ou remota</strong>.</p></div></div>
-      <a class="btn action-button publish-button" href="plataforma.html#empresas">Divulgar uma vaga <span aria-hidden="true">→</span></a>
+      <a class="btn action-button publish-button" href="cadastro-vaga.html">Divulgar uma vaga <span aria-hidden="true">→</span></a>
      </section>
      <section class="action-row action-register" aria-labelledby="register-title">
       <div class="action-heading"><span class="action-number">03</span><div><h2 id="register-title">Cadastrar currículo</h2><p>Já possui um currículo? Comece enviando o documento para organizar suas informações.</p></div></div>
-      <a class="btn action-button register-button" href="curriculo.html#cadastrar">Cadastrar currículo <span aria-hidden="true">→</span></a>
+      <a class="btn action-button register-button" href="curriculo.html">Cadastrar currículo <span aria-hidden="true">→</span></a>
      </section>
      <section class="action-row action-create" aria-labelledby="create-title">
       <div class="action-heading"><span class="action-number">04</span><div><h2 id="create-title">Fazer currículo</h2><p>Construa seu perfil contando suas experiências por escrita, voz ou WhatsApp.</p></div></div>
-      <a class="btn action-button create-button" href="curriculo.html#fazer">Fazer currículo <span aria-hidden="true">→</span></a>
+      <a class="btn action-button create-button" href="curriculo.html">Fazer currículo <span aria-hidden="true">→</span></a>
      </section>
      <section class="action-row action-compatibility" aria-labelledby="compatibility-title">
       <div class="action-heading"><span class="action-number">05</span><div><h2 id="compatibility-title">Compatibilidade profissional</h2><p>Conheça como suas experiências e capacidades se relacionam com os requisitos das oportunidades.</p></div></div>
@@ -579,21 +631,21 @@ body {
   <div class="wrap">
    <div class="section-head">
     <div><h2>Conheça as empresas</h2><p>Conheça empresas e descubra onde podem surgir novas oportunidades.</p></div>
-    <a class="btn secondary" href="plataforma.html#empresas">Ver empresas e vagas →</a>
+    <a class="btn secondary" href="plataforma.html">Ver empresas e vagas →</a>
    </div>
    <div class="companies">
-    <a class="company" href="plataforma.html#empresas"><span class="company-icon" aria-hidden="true">🏭</span><span><h3>Empresas parceiras</h3><p>Conheça empresas e suas oportunidades.</p></span></a>
-    <a class="company" href="plataforma.html#empresas"><span class="company-icon" aria-hidden="true">📦</span><span><h3>Oportunidades</h3><p>Consulte as vagas apresentadas na plataforma.</p></span></a>
-    <a class="company" href="plataforma.html#empresas"><span class="company-icon" aria-hidden="true">🌱</span><span><h3>Compatibilidade</h3><p>Entenda como capacidades se conectam a requisitos.</p></span></a>
+    <a class="company" href="plataforma.html"><span class="company-icon" aria-hidden="true">🏭</span><span><h3>Empresas parceiras</h3><p>Conheça empresas e suas oportunidades.</p></span></a>
+    <a class="company" href="plataforma.html"><span class="company-icon" aria-hidden="true">📦</span><span><h3>Oportunidades</h3><p>Consulte as vagas apresentadas na plataforma.</p></span></a>
+    <a class="company" href="plataforma.html"><span class="company-icon" aria-hidden="true">🌱</span><span><h3>Compatibilidade</h3><p>Entenda como capacidades se conectam a requisitos.</p></span></a>
    </div>
    <p class="disclaimer">Os exemplos e cartões demonstrativos da plataforma estão identificados como demonstração; não representam vagas reais.</p>
   </div>
  </section>
- <section>
+ <section class="company-callout-section">
   <div class="wrap">
-   <div class="value">
-    <div><h2>Mais compatibilidade. Menos procura.</h2><p>A FormNex organiza informações sobre capacidades e oportunidades para apoiar decisões — sem substituir a autonomia das pessoas.</p></div>
-    <a class="btn primary" href="plataforma.html#como-pensamos">Conheça a FormNex →</a>
+   <div class="value value-for-companies">
+    <div><span class="callout-eyebrow">PARA EMPRESAS</span><h2>Sua empresa precisa encontrar profissionais compatíveis?</h2><p>Conheça como a Inteligência FormNex pode apoiar a identificação de capacidades e a aproximação entre profissionais e oportunidades, respeitando a autonomia das decisões.</p></div>
+    <a class="btn primary" href="plataforma.html">Conheça a FormNex →</a>
    </div>
   </div>
  </section>
@@ -639,6 +691,90 @@ body {
 @media(max-width:360px){
   #job-search{grid-template-columns:1fr}
   #job-search .search-button{grid-column:auto}
+}
+</style>
+
+
+
+<style id="formnex-institutional-refinements-v2">
+/* Refinamentos visuais aplicados sobre o HTML original, sem substituir sua estrutura ou funcionalidades. */
+.hero-contact-area .hero-contact-intro {
+  color: #38565b !important;
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 500;
+}
+.hero-methodology { color: #38565b !important; }
+
+/* Área de pesquisa: hierarquia mais clara sem alterar campos ou ações. */
+.search-panel {
+  border-color: #c5e2da;
+  box-shadow: 0 10px 28px rgba(16, 51, 61, .055);
+}
+.search-panel .search-title,
+.search-panel h2,
+.search-panel h3 { letter-spacing: -.2px; }
+
+/* Cartões de empresas: destaque sutil e interação acessível. */
+#empresas .section-head h2 { color: #123744; }
+#empresas .section-head p { color: #506c72; }
+#empresas .company {
+  border-color: #c8e2db;
+  border-radius: 15px;
+  box-shadow: 0 5px 16px rgba(18, 55, 68, .045);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+#empresas .company:hover,
+#empresas .company:focus-visible {
+  transform: translateY(-2px);
+  border-color: #83cfc0;
+  box-shadow: 0 10px 24px rgba(18, 55, 68, .09);
+}
+#empresas .company:focus-visible { outline: 3px solid #45cdb8; outline-offset: 3px; }
+#empresas .company h3 { color: #123744; }
+#empresas .company p { color: #536b70; line-height: 1.5; }
+#empresas .section-head .btn { box-shadow: 0 3px 10px rgba(15, 143, 131, .08); }
+
+/* Segunda chamada: mensagem própria para o público empresarial. */
+.company-callout-section { padding-top: 22px; padding-bottom: 34px; }
+.value-for-companies {
+  background: linear-gradient(115deg, #e3f5ef 0%, #f0faf7 100%);
+  border: 1px solid #c6e4dc;
+  border-radius: 17px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: 0 6px 18px rgba(16, 51, 61, .035);
+}
+.value-for-companies .callout-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #087f75;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.value-for-companies h2 {
+  color: #123744;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.25;
+}
+.value-for-companies p { color: #49656a; line-height: 1.6; }
+.value-for-companies .btn { white-space: nowrap; }
+
+/* Rodapé: mais respiro, mantendo a estrutura e os links existentes. */
+.footer-formnex { padding-top: 28px; padding-bottom: 28px; }
+.footer-content { gap: 28px; }
+.footer-brand strong { display: inline-block; margin-bottom: 3px; font-size: 17px; letter-spacing: -.2px; }
+.footer-brand p { line-height: 1.55; }
+.footer-legal { gap: 10px; }
+.footer-legal small { line-height: 1.5; }
+
+@media (max-width: 760px) {
+  .value-for-companies { grid-template-columns: 1fr; align-items: start; }
+  .value-for-companies .btn { justify-self: start; white-space: normal; }
+  .footer-formnex { padding-top: 24px; padding-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #empresas .company { transition: none; }
 }
 </style>
 
